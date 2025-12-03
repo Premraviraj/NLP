@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP Learning Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h1>NLP Learning Platform</h1>
+            <p class="subtitle">Master Natural Language Processing with Interactive Tools</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('sentiment')">
+                <i class="fas fa-chart-line"></i>
+                <span>Sentiment Analysis</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('grammar')">
+                <i class="fas fa-spell-check"></i>
+                <span>Grammar Checker</span>
+            </button>
+        </div>
+
+        <!-- Sentiment Analysis Tab -->
+        <div id="sentiment-tab" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-film"></i>
+                    <h2>Movie Review Sentiment Classifier</h2>
+                </div>
+                <p class="description">
+                    <i class="fas fa-info-circle"></i>
+                    Enter a movie review and our AI will classify it as positive or negative using machine learning and keyword analysis.
+                </p>
+                
+                <div class="sample-section">
+                    <h3><i class="fas fa-lightbulb"></i> Try Sample Reviews:</h3>
+                    <div class="sample-buttons">
+                        <button onclick="loadSample('positive')" class="sample-btn positive">
+                            <i class="fas fa-smile"></i>
+                            <span>Positive Review</span>
+                        </button>
+                        <button onclick="loadSample('negative')" class="sample-btn negative">
+                            <i class="fas fa-frown"></i>
+                            <span>Negative Review</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="input-wrapper">
+                    <label for="sentiment-input">
+                        <i class="fas fa-comment-dots"></i> Your Review
+                    </label>
+                    <textarea id="sentiment-input" 
+                              placeholder="Type or paste a movie review here..."
+                              rows="6"></textarea>
+                </div>
+                
+                <button onclick="analyzeSentiment()" class="btn-primary">
+                    <i class="fas fa-magic"></i>
+                    <span>Analyze Sentiment</span>
+                </button>
+
+                <div id="sentiment-result" class="result-box" style="display: none;">
+                    <h3><i class="fas fa-chart-bar"></i> Analysis Results</h3>
+                    <div class="result-content">
+                        <div class="sentiment-badge">
+                            <i class="sentiment-icon"></i>
+                            <span id="sentiment-label"></span>
+                        </div>
+                        <div class="confidence">
+                            <i class="fas fa-percentage"></i>
+                            <span>Confidence: <strong id="confidence-score"></strong>%</span>
+                        </div>
+                        <div class="keywords-section">
+                            <div class="keyword-group">
+                                <strong><i class="fas fa-thumbs-up"></i> Positive Keywords:</strong>
+                                <div id="positive-keywords" class="keyword-list"></div>
+                            </div>
+                            <div class="keyword-group">
+                                <strong><i class="fas fa-thumbs-down"></i> Negative Keywords:</strong>
+                                <div id="negative-keywords" class="keyword-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grammar Checker Tab -->
+        <div id="grammar-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-pen-fancy"></i>
+                    <h2>Grammar Check & Correction</h2>
+                </div>
+                <p class="description">
+                    <i class="fas fa-info-circle"></i>
+                    Enter text to check for grammatical errors. Our tool will identify issues and suggest corrections.
+                </p>
+
+                <div class="sample-section">
+                    <h3><i class="fas fa-lightbulb"></i> Try Sample Sentences:</h3>
+                    <div class="sample-buttons">
+                        <button onclick="loadGrammarSample(1)" class="sample-btn">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Sample 1</span>
+                        </button>
+                        <button onclick="loadGrammarSample(2)" class="sample-btn">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Sample 2</span>
+                        </button>
+                        <button onclick="loadGrammarSample(3)" class="sample-btn">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Sample 3</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="input-wrapper">
+                    <label for="grammar-input">
+                        <i class="fas fa-keyboard"></i> Your Text
+                    </label>
+                    <textarea id="grammar-input" 
+                              placeholder="Type or paste text to check for grammar errors..."
+                              rows="6"></textarea>
+                </div>
+                
+                <button onclick="checkGrammar()" class="btn-primary">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Check Grammar</span>
+                </button>
+
+                <div id="grammar-result" class="result-box" style="display: none;">
+                    <h3><i class="fas fa-clipboard-check"></i> Grammar Check Results</h3>
+                    <div class="result-content">
+                        <div class="error-summary">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span id="error-count"></span> error(s) found
+                        </div>
+                        
+                        <div class="corrected-section">
+                            <h4><i class="fas fa-check-double"></i> Corrected Text:</h4>
+                            <div id="corrected-text" class="corrected-box"></div>
+                        </div>
+
+                        <div class="errors-section">
+                            <h4><i class="fas fa-list-ul"></i> Detailed Errors:</h4>
+                            <div id="error-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <p><i class="fas fa-code"></i> Built with Flask, scikit-learn & spaCy</p>
+                <p><i class="fas fa-graduation-cap"></i> Educational NLP Project</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
